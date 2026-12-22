@@ -181,7 +181,8 @@ public class CustomMenusJspBean extends MVCAdminJspBean
 	private static final String MESSAGE_ERROR_MISSING_PARAMETER = "menus.error.missing_parameters";
 
 	// Validation
-	private static final String VALIDATION_ATTRIBUTES_PREFIX = "menus.model.entity.custom_menu";
+	private static final String VALIDATION_ATTRIBUTES_PREFIX = "menus.model.entity.custom_menu.attribute.";
+	private static final String VALIDATION_ITEM_ATTRIBUTES_PREFIX = "menus.model.entity.custom_menu_item.attribute.";
 
 	// Constants
 	private static final String MENU_TYPE_MAIN = "main";
@@ -538,7 +539,7 @@ public class CustomMenusJspBean extends MVCAdminJspBean
 		populate( _currentCustomMenuItem, request, getLocale( ) );
 
 		// Validate the bean
-		if( ! validateBean( _currentCustomMenuItem, VALIDATION_ATTRIBUTES_PREFIX )
+		if( ! validateBean( _currentCustomMenuItem, VALIDATION_ITEM_ATTRIBUTES_PREFIX )
 				|| ! _itemValidator.isValid( _currentCustomMenuItem, getLocale( ) ) )
 		{
 			return redirectView( request, VIEW_CREATE_CUSTOM_MENU_WITH_ITEMS );
@@ -612,7 +613,7 @@ public class CustomMenusJspBean extends MVCAdminJspBean
 		populate( _currentCustomMenuItem, request, getLocale( ) );
 
 		// Validate the bean
-		if( ! validateBean( _currentCustomMenuItem, VALIDATION_ATTRIBUTES_PREFIX )
+		if( ! validateBean( _currentCustomMenuItem, VALIDATION_ITEM_ATTRIBUTES_PREFIX )
 				|| ! _itemValidator.isValid( _currentCustomMenuItem, getLocale( ) ) )
 		{
 			return redirectView( request, VIEW_CREATE_CUSTOM_MENU_WITH_ITEMS );
