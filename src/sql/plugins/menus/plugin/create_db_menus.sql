@@ -8,7 +8,7 @@
 
 DROP TABLE IF EXISTS menus_menus;
 CREATE TABLE menus_menus (
-  id_menu INT DEFAULT 0 NOT NULL,
+  id_menu INT AUTO_INCREMENT NOT NULL,
   menu_name varchar(255) DEFAULT '' NOT NULL,
   type_menu varchar(255) DEFAULT '' NOT NULL,
   id_page_root INT DEFAULT 0 NOT NULL,
