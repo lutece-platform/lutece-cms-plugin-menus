@@ -33,6 +33,9 @@
  */
 package fr.paris.lutece.plugins.menus.web;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import fr.paris.lutece.plugins.menus.business.MenuItem;
 import fr.paris.lutece.plugins.menus.business.Menus;
 import fr.paris.lutece.plugins.menus.business.MenusHome;
@@ -47,7 +50,6 @@ import fr.paris.lutece.portal.service.plugin.PluginService;
 import fr.paris.lutece.portal.service.portal.PortalMenuService;
 import fr.paris.lutece.portal.service.template.AppTemplateService;
 import fr.paris.lutece.portal.service.template.HtmlMarkup;
-import fr.paris.lutece.portal.service.util.AppLogService;
 import fr.paris.lutece.portal.web.constants.Parameters;
 import fr.paris.lutece.util.html.HtmlTemplate;
 
@@ -65,6 +67,7 @@ import jakarta.servlet.http.HttpServletRequest;
  */
 public class TreeMenuPageInclude implements PageInclude
 {
+	private static final Logger LOGGER = LogManager.getLogger( );
 	// ///////////////////////////////////////////////////////////////////////////////////////////
 	// Constants
 	private static final String MENU_MARKER = "page_tree_menu";
@@ -105,7 +108,7 @@ public class TreeMenuPageInclude implements PageInclude
 			}
 			catch( NumberFormatException nfe )
 			{
-				AppLogService.info( "MainMenuInclude.fillTemplate() : " + nfe.getLocalizedMessage( ) );
+				LOGGER.debug( "The page id of the request is not a number, the root page is used" );
 				nCurrentPageId = 0;
 			}
 

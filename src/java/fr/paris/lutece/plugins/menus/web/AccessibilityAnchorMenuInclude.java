@@ -33,6 +33,9 @@
  */
 package fr.paris.lutece.plugins.menus.web;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import fr.paris.lutece.plugins.menus.business.Menus;
 import fr.paris.lutece.plugins.menus.business.MenusHome;
 import fr.paris.lutece.plugins.menus.service.MenusPlugin;
@@ -43,7 +46,6 @@ import fr.paris.lutece.portal.service.plugin.Plugin;
 import fr.paris.lutece.portal.service.plugin.PluginService;
 import fr.paris.lutece.portal.service.template.AppTemplateService;
 import fr.paris.lutece.portal.service.template.HtmlMarkup;
-import fr.paris.lutece.portal.service.util.AppLogService;
 import fr.paris.lutece.portal.web.constants.Parameters;
 import fr.paris.lutece.util.html.HtmlTemplate;
 
@@ -60,6 +62,7 @@ import jakarta.servlet.http.HttpServletRequest;
  */
 public class AccessibilityAnchorMenuInclude implements PageInclude
 {
+	private static final Logger LOGGER = LogManager.getLogger( );
 	// ///////////////////////////////////////////////////////////////////////////////////////////
 	// Constants
 	private static final String TEMPLATE_MENU_ACCESSIBILITY_ANCHOR = "skin/plugins/menus/accessibility_anchor_page.html";
@@ -138,7 +141,7 @@ public class AccessibilityAnchorMenuInclude implements PageInclude
 		}
 		catch( NumberFormatException nfe )
 		{
-			AppLogService.info( "MainMenuInclude.fillTemplate() : " + nfe.getLocalizedMessage( ) );
+			LOGGER.debug( "The page id of the request is not a number, the root page is used" );
 			nCurrentPageId = 0;
 		}
 

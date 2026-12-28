@@ -46,7 +46,6 @@ import fr.paris.lutece.portal.service.includes.PageInclude;
 import fr.paris.lutece.portal.service.security.SecurityService;
 import fr.paris.lutece.portal.service.template.AppTemplateService;
 import fr.paris.lutece.portal.service.template.HtmlMarkup;
-import fr.paris.lutece.portal.service.util.AppLogService;
 import fr.paris.lutece.portal.web.constants.Parameters;
 import fr.paris.lutece.util.html.HtmlTemplate;
 
@@ -60,12 +59,15 @@ import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 /**
  * MainTreeMenuInclude
  */
 public class CustomMenuInclude implements PageInclude
 {
+	private static final Logger LOGGER = LogManager.getLogger( );
 	// ///////////////////////////////////////////////////////////////////////////////////////////
 	// Constants
 
@@ -129,7 +131,7 @@ public class CustomMenuInclude implements PageInclude
 			}
 			catch( NumberFormatException nfe )
 			{
-				AppLogService.info( "MainMenuInclude.fillTemplate() : " + nfe.getLocalizedMessage( ) );
+				LOGGER.debug( "The page id of the request is not a number, the root page is used" );
 				nCurrentPageId = 0;
 			}
 
@@ -284,7 +286,7 @@ public class CustomMenuInclude implements PageInclude
 				}
 				catch( Exception e )
 				{
-					AppLogService.error( "Error loading sub-menu for item: " + item.getSourceItemId( ), e );
+					LOGGER.error( "The sub-menu {} of a custom menu cannot be loaded", item.getSourceItemId( ), e );
 				}
 			}
 		}
