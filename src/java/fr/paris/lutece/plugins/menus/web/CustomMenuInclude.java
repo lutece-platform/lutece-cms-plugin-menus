@@ -59,6 +59,7 @@ import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
+import fr.paris.lutece.portal.service.util.RepeatedErrorLog;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -68,6 +69,8 @@ import org.apache.logging.log4j.Logger;
 public class CustomMenuInclude implements PageInclude
 {
 	private static final Logger LOGGER = LogManager.getLogger( );
+	private static final RepeatedErrorLog SUB_MENU_ERRORS = new RepeatedErrorLog( LOGGER );
+	private static final String KEY_SUB_MENU = "submenu";
 	// ///////////////////////////////////////////////////////////////////////////////////////////
 	// Constants
 
@@ -286,7 +289,8 @@ public class CustomMenuInclude implements PageInclude
 				}
 				catch( Exception e )
 				{
-					LOGGER.error( "The sub-menu {} of a custom menu cannot be loaded", item.getSourceItemId( ), e );
+					// once, then counted: a menu is loaded at each page
+					SUB_MENU_ERRORS.error( KEY_SUB_MENU, "The sub-menu " + item.getSourceItemId( ) + " of a custom menu cannot be loaded", e );
 				}
 			}
 		}

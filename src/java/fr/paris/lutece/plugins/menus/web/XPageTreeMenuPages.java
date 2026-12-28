@@ -22,7 +22,8 @@ import fr.paris.lutece.plugins.menus.business.PageInfo;
 import fr.paris.lutece.plugins.menus.service.MainTreeMenuAllPagesService;
 import fr.paris.lutece.plugins.menus.service.MenusService;
 
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.util.AppPathService;
 
 /**
@@ -33,6 +34,7 @@ import fr.paris.lutece.portal.service.util.AppPathService;
 @Controller( xpageName = "treemenupages", pageTitleI18nKey = "menus.xpage.treemenupages.pageTitle", pagePathI18nKey = "menus.xpage.treemenupages.pagePath" )
 public class XPageTreeMenuPages extends MVCApplication
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
 	// Path constants
 	protected static final String PLUGIN_PATH = "menus/";
 
@@ -90,7 +92,7 @@ public class XPageTreeMenuPages extends MVCApplication
 		catch( Exception exception )
 		{
 			strStatus = STATUS_KO;
-			AppLogService.error( exception.getMessage( ), exception );
+			LOGGER.error( "The tree of the menus cannot be built", exception );
 		}
 
 		return createResponseObject( strStatus, strTreeOfMenuPages );
@@ -122,7 +124,7 @@ public class XPageTreeMenuPages extends MVCApplication
 		}
 		catch( Exception e )
 		{
-			AppLogService.error( e.getMessage( ), e );
+			LOGGER.error( "The answer of the tree of the menus is not valid JSON", e );
 		}
 
 		return jsonResponse;
@@ -150,7 +152,7 @@ public class XPageTreeMenuPages extends MVCApplication
 		}
 		catch( Exception e )
 		{
-			AppLogService.error( e.getMessage( ), e );
+			LOGGER.error( "The root of the tree of the menus cannot be written in JSON", e );
 		}
 
 		return jsonResponse.toString( );
@@ -191,7 +193,7 @@ public class XPageTreeMenuPages extends MVCApplication
 			}
 			catch( Exception e )
 			{
-				AppLogService.error( e.getMessage( ), e );
+				LOGGER.error( "A menu of the tree of the menus cannot be written in JSON", e );
 			}
 		}
 
@@ -220,7 +222,7 @@ public class XPageTreeMenuPages extends MVCApplication
 			}
 			catch( Exception e )
 			{
-				AppLogService.error( e.getMessage( ), e );
+				LOGGER.error( "The page {} cannot be added to the tree of the menus", pageInfo.getId( ), e );
 			}
 		}
 	}
