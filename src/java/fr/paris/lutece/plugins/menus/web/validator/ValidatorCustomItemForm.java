@@ -38,6 +38,7 @@ import fr.paris.lutece.portal.service.i18n.I18nService;
 import fr.paris.lutece.portal.util.mvc.utils.MVCMessage;
 import fr.paris.lutece.util.ErrorMessage;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -46,10 +47,12 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 
 /**
- * Custom Item Form Validation
+ * Custom Item Form Validation. It is kept in the back office session until its errors are displayed: it must be serializable to be shared between
+ * instances.
  */
-public class ValidatorCustomItemForm
+public class ValidatorCustomItemForm implements Serializable
 {
+	private static final long serialVersionUID = 1L;
 
 	private static final String MENU_ITEM_TYPE_XPAGE = "xpage";
 	private static final String MENU_ITEM_TYPE_PAGE = "page";
